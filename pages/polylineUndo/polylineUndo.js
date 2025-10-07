@@ -207,6 +207,7 @@ class UndoManager {
     constructor() {
         this.undoStack = new Stack ();
         this.redoStack = new Stack ();
+
     }
     execute(Command) {
     }
@@ -216,7 +217,7 @@ class UndoManager {
     canRedo(){
     }
     undo(){
-        line.remove()
+
     }
     redo(){
     }
