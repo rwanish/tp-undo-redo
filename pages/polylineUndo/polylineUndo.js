@@ -14,7 +14,6 @@ const dessin = new Konva.Layer();
 const temporaire = new Konva.Layer();
 stage.add(dessin);
 stage.add(temporaire);
-
 const MAX_POINTS = 10;
 let polyline // La polyline en cours de construction;
 
@@ -119,8 +118,9 @@ const polylineMachine = createMachine(
                 polyline.points(newPoints);
                 polyline.stroke("black"); // On change la couleur
                 // On sauvegarde la polyline dans la couche de dessin
-                dessin.add(polyline); // On l'ajoute à la couche de dessin
-            },
+                const cmd = new ConcreteCommand(polyline,dessin); // On l'ajoute à la couche de dessin
+                cmd.execute();   
+               },
             addPoint: (context, event) => {
                 const pos = stage.getPointerPosition();
                 const currentPoints = polyline.points(); // Get the current points of the line
@@ -175,5 +175,49 @@ window.addEventListener("keydown", (event) => {
 // bouton Undo
 const undoButton = document.getElementById("undo");
 undoButton.addEventListener("click", () => {
-    
 });
+
+// classe Command
+class Command {
+    execute() {
+    }
+    undo(){
+    }
+}
+
+// classe ConcreteCommand
+class ConcreteCommand extends Command {
+    constructor(line, layer) {
+        super();
+        this.line = line;
+        this.layer = layer;
+    }
+    execute() {
+        this.layer.add(this.line);
+        this.layer.draw()
+    }
+    undo(){
+        this.line.remove()
+        this.layer.draw()
+    }
+}
+
+// classe UndoManager
+class UndoManager {
+    constructor() {
+        this.undoStack = new Stack ();
+        this.redoStack = new Stack ();
+    }
+    execute(Command) {
+    }
+    canUndo(){
+
+    }
+    canRedo(){
+    }
+    undo(){
+        line.remove()
+    }
+    redo(){
+    }
+}
